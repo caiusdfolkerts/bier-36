@@ -12,3 +12,5 @@ jobs:
           build: true
       - name: Check theorem dependencies
         run: lake env lean Audit.lean
+      - name: Verify the Formal Conjectures statement
+        run: lake env lean Verify.lean

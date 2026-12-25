@@ -50,10 +50,14 @@ With Elan and Git installed, run
 lake exe cache get
 lake --wfail build
 lake env lean Audit.lean
+lake env lean Verify.lean
 ```
 
 The toolchain and Mathlib are pinned to Lean 4.36.0.
-The dependency check for `SmallBier.bier36` uses only `propext`,
+[Verify.lean](Verify.lean) proves the solved variant in
+[Formal Conjectures PR #11880](https://github.com/google-deepmind/formal-conjectures/pull/11880)
+by relabelling the two planes as `Fin 18`.
+Both axiom checks require the dependencies to be exactly `propext`,
 `Classical.choice`, and `Quot.sound`.
 
 ## References
