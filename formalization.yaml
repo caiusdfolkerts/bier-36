@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: A nonpolytopal Bier sphere from two affine planes
+  description: >-
+    We construct a nonpolytopal Bier sphere of dimension 16 with 36 vertices.
+    The input complex is defined on two disjoint copies of the nine-point
+    affine plane over the field of three elements. A hypothetical realisation
+    gives inequalities on four labels at a time. Averaging over symmetries
+    of the planes yields a contradiction. The example gives simultaneous
+    upper bounds for the two minima in Problem 2.8 of Ferents and Limonchenko.
+  authors: [Caius Folkerts]
+  responsible_maintainers: [Caius Folkerts]
+  license: Apache-2.0
+
+sources:
+  - title: A nonpolytopal Bier sphere from two affine planes
+    authors: [Caius Folkerts]
+    id: "C. Folkerts, manuscript, December 2026"
+    type: paper
+    location: Theorem 1, concrete self-dual example
+    relationship: formalizes
+    note: The proof treats one specified complex in the family.
+  - title: An explicit example of a nonpolytopal Bier sphere
+    authors: [A. Ferents, I. Limonchenko]
+    id: https://arxiv.org/abs/2612.02875
+    type: paper
+    location: Equation (1.1) and Problem 2.8
+    relationship: background
+    note: Source of the deleted join convention and the two minimum questions.
+  - title: Explicit nonpolytopal Bier spheres
+    authors: [Caius Folkerts]
+    id: https://doi.org/10.5281/zenodo.24166384
+    type: paper
+    relationship: background
+    note: An earlier construction using sign rank.
+
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/pull/11880
+    relationship: other
+    note: The challenge reproduces the solved variant, omitting the problem metadata.
+  - id: https://github.com/caiusdfolkerts/research/tree/main/bier
+    relationship: independent
+    note: Earlier, larger example. Its proof is not used here.
+
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [52B11, 52B12]
+
+status:
+  scope: >-
+    Existence, vertex count and nonpolytopality for one example. The proof
+    identifies the nonempty face poset after relabelling the two planes.
+    The sole placeholder is the statement to be compared in Challenge.lean.
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BierSpheres.minimum_dimension.variants.folkerts
+      file: Verify.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib and Lake
+  notes: >-
+    Caius Folkerts is the author and responsible maintainer. OpenAI Codex
+    assisted with the Lean formalization, verification and submission preparation.
+
+fidelity:
+  divergences: >-
+    The statement uses the deleted join on 18 labels and omits the empty
+    face when comparing face posets. SmallBier.bier36 proves that the
+    maximum face cardinality is 17. The general topological theorem that
+    Bier complexes are spheres is outside the formalization. The counts
+    for the whole family in Theorem 1 and both optimality questions are
+    outside the claim.
+
+review:
+  status: unchecked
+  notes: >-
+    Lean checks the proof and the repository checks its axiom dependencies.
+    No independent human review is claimed.

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Verify",
+  "theorem_names": ["BierSpheres.minimum_dimension.variants.folkerts"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
